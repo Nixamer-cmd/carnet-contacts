@@ -42,3 +42,13 @@ def rechercher_contacts(contacts, texte):
         or texte in c["telephone"].lower()
         or texte in c["email"].lower()
     ]
+
+
+def supprimer_contact(contacts, nom):
+    """Supprime le contact portant ce nom. Renvoie True s'il a été trouvé."""
+    nom = nom.strip().lower()
+    for contact in contacts:
+        if contact["nom"].lower() == nom:
+            contacts.remove(contact)
+            return True
+    return False

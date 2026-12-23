@@ -1,12 +1,18 @@
 """Point d'entrée du carnet de contacts : menu interactif."""
 
-from fonctions import ajouter_contact, formater_contact, rechercher_contacts
+from fonctions import (
+    ajouter_contact,
+    formater_contact,
+    rechercher_contacts,
+    supprimer_contact,
+)
 
 MENU = """
 === Carnet de contacts ===
 1. Ajouter un contact
 2. Lister les contacts
 3. Rechercher un contact
+4. Supprimer un contact
 0. Quitter
 """
 
@@ -40,6 +46,12 @@ def main():
         elif choix == "3":
             texte = input("Texte à rechercher : ")
             afficher(rechercher_contacts(contacts, texte))
+        elif choix == "4":
+            nom = input("Nom du contact à supprimer : ")
+            if supprimer_contact(contacts, nom):
+                print("Contact supprimé.")
+            else:
+                print("Contact introuvable.")
         elif choix == "0":
             print("Au revoir !")
             break
