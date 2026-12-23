@@ -27,3 +27,18 @@ def formater_contact(contact):
     if contact["email"]:
         ligne += f" - {contact['email']}"
     return ligne
+
+
+def rechercher_contacts(contacts, texte):
+    """Renvoie les contacts dont le nom, le téléphone ou l'e-mail contient `texte`.
+
+    La recherche ne tient pas compte des majuscules.
+    """
+    texte = texte.strip().lower()
+    return [
+        c
+        for c in contacts
+        if texte in c["nom"].lower()
+        or texte in c["telephone"].lower()
+        or texte in c["email"].lower()
+    ]
