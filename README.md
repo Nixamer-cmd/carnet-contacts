@@ -10,7 +10,7 @@ Il sert de support au TP guidé « Utiliser GitHub pour gérer et suivre un proj
 informatique » : le développement est découpé en plusieurs commits pour conserver
 l'historique du travail.
 
-**Auteur :** *(votre nom)*
+**Auteur :** Kiran ELISABETH
 
 ## Objectifs
 
