@@ -1,0 +1,29 @@
+"""Fonctions de gestion d'un carnet de contacts.
+
+Un contact est un dictionnaire : {"nom": ..., "telephone": ..., "email": ...}.
+Le carnet est une simple liste de contacts.
+"""
+
+
+def ajouter_contact(contacts, nom, telephone, email=""):
+    """Ajoute un contact à la liste et le renvoie.
+
+    Lève ValueError si le nom est vide ou si le contact existe déjà.
+    """
+    nom = nom.strip()
+    if not nom:
+        raise ValueError("Le nom ne peut pas être vide.")
+    if any(c["nom"].lower() == nom.lower() for c in contacts):
+        raise ValueError(f"Le contact « {nom} » existe déjà.")
+
+    contact = {"nom": nom, "telephone": telephone.strip(), "email": email.strip()}
+    contacts.append(contact)
+    return contact
+
+
+def formater_contact(contact):
+    """Renvoie une ligne de texte lisible pour un contact."""
+    ligne = f"{contact['nom']} - {contact['telephone']}"
+    if contact["email"]:
+        ligne += f" - {contact['email']}"
+    return ligne
