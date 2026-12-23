@@ -4,6 +4,9 @@ Un contact est un dictionnaire : {"nom": ..., "telephone": ..., "email": ...}.
 Le carnet est une simple liste de contacts.
 """
 
+import json
+from pathlib import Path
+
 
 def ajouter_contact(contacts, nom, telephone, email=""):
     """Ajoute un contact à la liste et le renvoie.
@@ -52,3 +55,20 @@ def supprimer_contact(contacts, nom):
             contacts.remove(contact)
             return True
     return False
+
+
+def sauvegarder_contacts(contacts, chemin):
+    """Enregistre la liste de contacts dans un fichier JSON."""
+    with open(chemin, "w", encoding="utf-8") as fichier:
+        json.dump(contacts, fichier, ensure_ascii=False, indent=2)
+
+
+def charger_contacts(chemin):
+    """Charge les contacts depuis un fichier JSON.
+
+    Renvoie une liste vide si le fichier n'existe pas encore.
+    """
+    if not Path(chemin).exists():
+        return []
+    with open(chemin, encoding="utf-8") as fichier:
+        return json.load(fichier)

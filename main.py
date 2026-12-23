@@ -2,10 +2,14 @@
 
 from fonctions import (
     ajouter_contact,
+    charger_contacts,
     formater_contact,
     rechercher_contacts,
+    sauvegarder_contacts,
     supprimer_contact,
 )
+
+FICHIER = "contacts.json"
 
 MENU = """
 === Carnet de contacts ===
@@ -27,7 +31,7 @@ def afficher(contacts):
 
 
 def main():
-    contacts = []
+    contacts = charger_contacts(FICHIER)
     while True:
         print(MENU)
         choix = input("Votre choix : ").strip()
@@ -38,6 +42,7 @@ def main():
             email = input("E-mail (facultatif) : ")
             try:
                 ajouter_contact(contacts, nom, telephone, email)
+                sauvegarder_contacts(contacts, FICHIER)
                 print("Contact ajouté.")
             except ValueError as erreur:
                 print("Erreur :", erreur)
@@ -49,6 +54,7 @@ def main():
         elif choix == "4":
             nom = input("Nom du contact à supprimer : ")
             if supprimer_contact(contacts, nom):
+                sauvegarder_contacts(contacts, FICHIER)
                 print("Contact supprimé.")
             else:
                 print("Contact introuvable.")
